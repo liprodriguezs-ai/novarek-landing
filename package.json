@@ -6,25 +6,27 @@
     "node": ">=22.12.0"
   },
   "scripts": {
+    "prepare": "husky",
     "dev": "astro dev",
     "build": "astro build",
     "build:production": "SITE_ENV=production PUBLIC_SITE_URL=https://novarek.mx astro build",
     "build:staging": "CLOUDFLARE_ENV=staging SITE_ENV=staging PUBLIC_SITE_URL=https://staging.novarek.mx astro build",
     "preview": "astro preview",
     "assert:deploy": "node scripts/assert-deploy-safe.mjs",
-    "deploy:production": "npm run assert:deploy -- --expected-name novarek-landing-prod --env production && npm run build:production && wrangler deploy --env production",
-    "deploy:staging": "npm run assert:deploy -- --expected-name novarek-landing-staging --env staging && npm run build:staging && wrangler deploy --env staging",
-    "deploy": "npm run deploy:production",
+    "deploy:production": "pnpm run assert:deploy --expected-name novarek-landing-prod --env production && pnpm run build:production && wrangler deploy --env production",
+    "deploy:staging": "pnpm run assert:deploy --expected-name novarek-landing-staging --env staging && pnpm run build:staging && wrangler deploy --env staging",
+    "deploy": "pnpm run deploy:production",
     "astro": "astro",
     "check": "astro check",
-    "test:contact": "npm run build && node --test scripts/contact.test.mjs scripts/contact-submit.test.mjs"
+    "test:contact": "pnpm run build && node --test scripts/contact.test.mjs scripts/contact-submit.test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "@fontsource-variable/manrope": "^5.3.0",
     "@fontsource-variable/space-grotesk": "^5.3.0",
     "@tabler/icons": "^3.46.0",
-    "astro": "^7.3.1"
+    "astro": "^7.3.1",
+    "sharp": "0.35.6"
   },
   "allowScripts": {
     "esbuild": true
@@ -32,7 +34,9 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
     "@types/node": "^22.20.2",
+    "husky": "9.1.7",
     "typescript": "^6.0.3",
-    "wrangler": "^4.131.1"
-  }
+    "wrangler": "^4.173.1"
+  },
+  "packageManager": "pnpm@12.29.0"
 }

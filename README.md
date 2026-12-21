@@ -31,10 +31,10 @@ All commands are run from the root of the project, from a terminal:
 
 | Command                   | Action                                           |
 | :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
+| `pnpm install`             | Installs dependencies                            |
+| `pnpm run dev`             | Starts local dev server at `localhost:4321`      |
+| `pnpm run build`           | Build your production site to `./dist/`          |
+| `pnpm run preview`         | Preview your build locally, before deploying     |
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 
@@ -42,7 +42,7 @@ All commands are run from the root of the project, from a terminal:
 
 The shared form on `/` and `/contacto` submits to Web3Forms using JavaScript without leaving the page. It announces loading and errors inline. On success, a full confirmation panel replaces the fields and submit button, with a check icon, prominent heading, and reply-by-email message using the site's typography and colors. Keyboard focus moves to this panel. Repeated submissions are blocked during submission and after success; reloading restores the form for a new submission. Failed submissions keep the entered data and allow retrying. This is a per-page duplicate-click guard, not server-side rate limiting. Without JavaScript, the native POST remains available.
 
-Run `npm run test:contact` to build both pages and verify markup and submission behavior. Submission tests simulate provider responses and do not send real emails.
+Run `pnpm run test:contact` to build both pages and verify markup and submission behavior. Submission tests simulate provider responses and do not send real emails.
 
 ## 👀 Want to learn more?
 

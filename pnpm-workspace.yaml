@@ -1,0 +1,20 @@
+# Supply-chain policies (deploy-parity-hooks, 2026-12-20). pnpm is the only
+# package manager: Workers Builds detects it from pnpm-lock.yaml.
+minimumReleaseAge: 1440        # explicit => strict: nothing published < 1 day ago
+trustPolicy: no-downgrade
+blockExoticSubdeps: true
+shellEmulator: true            # env vars set in a script also work on Windows
+audit:
+  level: high
+  ignore: []
+# Install scripts stay off: esbuild, workerd and sharp ship their binary in a
+# per-platform optional package. Proven with a clean install + build.
+allowBuilds:
+  esbuild: false
+  sharp: false
+  workerd: false
+# Exact versions verified on npm (publisher and dates), published without
+# provenance between signed releases. 2026-12-20.
+trustPolicyExclude:
+  - chokidar@4.0.3
+  - undici-types@6.21.0
